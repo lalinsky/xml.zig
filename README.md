@@ -176,13 +176,19 @@ Setting `.item` wraps them instead. The field names the wrapper, and `.item`
 names each element inside it:
 
 ```zig
-pub fn xmlField(comptime field: std.meta.FieldEnum(@This())) xml.Field {
-    return switch (field) {
-        .tags => .{ .name = "Tags", .item = "Tag" },
-    };
-}
+const Listing = struct {
+    tags: []const []const u8,
+
+    pub fn xmlField(comptime field: std.meta.FieldEnum(@This())) xml.Field {
+        return switch (field) {
+            .tags => .{ .name = "Tags", .item = "Tag" },
+        };
+    }
+};
 // <Listing><Tags><Tag>a</Tag><Tag>b</Tag></Tags></Listing>
 ```
+
+Without `.name`, the wrapper would be called `tags`, after the field.
 
 An empty wrapped list is written as `<Tags/>`, and a null one is left out. A
 list of lists is a compile error, since nothing would separate the inner lists.
