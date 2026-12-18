@@ -1,5 +1,6 @@
 const std = @import("std");
 const xml = @import("xml.zig");
+const compat = @import("compat.zig");
 const testing = std.testing;
 
 fn expectEncodes(value: anytype, expected: []const u8) !void {
@@ -54,8 +55,8 @@ test "enums" {
     try expectElement("c", Color.green, "<c>green</c>");
     try expectElement("c", .red, "<c>red</c>");
     try expectElement("c", @as(Open, .one), "<c>one</c>");
-    try expectElement("c", @as(Open, @fromBackingInt(@intCast(9))), "<c>9</c>");
-    try expectElement("c", @as(Empty, @fromBackingInt(@intCast(3))), "<c>3</c>");
+    try expectElement("c", compat.enumFromInt(Open, 9), "<c>9</c>");
+    try expectElement("c", compat.enumFromInt(Empty, 3), "<c>3</c>");
 }
 
 test "pointers are followed" {
